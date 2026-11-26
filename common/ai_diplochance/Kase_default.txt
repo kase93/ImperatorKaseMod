@@ -1,0 +1,14 @@
+﻿milaccess = {
+	base = {
+		offset = 12
+	}
+	opinion = {
+		scale = 0
+	}
+	positive_opinion = {
+		scale = 0.25
+	}
+	negative_opinion = {
+		scale = 0.1
+	}
+}

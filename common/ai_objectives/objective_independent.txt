@@ -1,0 +1,123 @@
+﻿#Independent operations unit objective. Basically used to enable default AI for player as far as possible.
+
+objective_independent = {
+	allow = {
+		always = yes
+	}
+	
+	interface_priority = 100
+	
+	#No custom evaluation function.
+	mode = none #none/add/replace
+	
+	#Custom evaluation function. Unit scope. Use scope:province to access the province being evaluated.
+	#Negative => better, positive => worse. If total sum exceeds 1 million unit will not go there. Beware fixed point overflow at 2 million...
+	
+	weight = {
+	
+		#Prefer our homeland (since we want to revolt there).
+		modifier = {
+			trigger = {
+				scope:province = {
+					NOT = { owner = root.unit_owner } 
+				}
+			}
+			add = {
+				value = 20000
+			}
+		}
+
+		#AI will focus on defending their capital.		
+		modifier = {
+			trigger = {
+				scope:province = {
+					owner = root.unit_owner
+					this = root.unit_owner.capital_scope
+					has_enemy_army = root.unit_owner
+				}
+			}
+			add = {
+				value = -800000
+			}
+		}
+
+		#AI will focus on retaking their capital.		
+		modifier = {
+			trigger = {
+				scope:province = {
+					owner = root.unit_owner
+					this = root.unit_owner.capital_scope
+					NOT = { 
+						controller = root.unit_owner 
+					}
+				}
+			}
+			add = {
+				value = -500000
+			}
+		}
+	
+		#Making sure the AI defends their homeland.
+		modifier = {
+			trigger = {
+				scope:province = {
+					owner = root.unit_owner
+					has_enemy_army = root.unit_owner
+				}
+			}
+			add = {
+				value = -300000
+			}
+		}
+		
+		#Making sure the AI retakes their homeland.
+		modifier = {
+			trigger = {
+				scope:province = {
+					owner = root.unit_owner
+					NOT = { controller = root.unit_owner }
+					controller = { war_with = root.unit_owner }
+				}
+			}
+			add = {
+				value = -200000
+			}
+		}
+		
+		#AI will focus more on taking and defending forts.
+		modifier = {
+			trigger = {
+				scope:province = {
+					fort_level >= 1
+				}
+			}
+			add = {
+				value = -40000
+			}
+		}
+
+		#AI will focus more on taking and defending forts.
+		modifier = {
+			trigger = {
+				scope:province = {
+					fort_level = 0
+				}
+			}
+			add = {
+				value = 5000
+			}
+		}
+
+		#AI will value more province capitals.
+		modifier = {
+			trigger = {
+				scope:province = {
+					is_state_capital = yes
+				}
+			}
+			add = {
+				value = -25000
+			}
+		}
+	}
+}

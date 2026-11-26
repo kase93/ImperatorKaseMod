@@ -1,0 +1,128 @@
+﻿#See 00_default.txt in same folder for description.
+
+is_local_power_aimod = {
+	trigger = {
+		rank = local_power
+	}
+	aggressive = -50
+}
+
+is_regional_power_aimod = {
+	trigger = {
+		rank = regional_power
+	}
+	aggressive = 200
+}
+
+is_major_power_aimod = {
+	trigger = {
+		rank = major_power
+	}
+	aggressive = 250
+}
+
+is_great_power_aimod = {
+	trigger = {
+		rank = great_power
+	}
+	aggressive = 0
+}
+
+is_rome_aimod = {
+	trigger = {
+		tag = ROM
+	}
+	aggressive = 1000
+	ae_ceiling = 10
+	trustworthy = -20
+}
+
+is_carthage_aimod = {
+	trigger = {
+		tag = CAR
+	}
+	aggressive = -350
+}
+
+is_antagonist_aimod = {
+	trigger = {
+		is_antagonist = yes
+	}
+	aggressive = 50
+	trustworthy = -20
+}
+
+is_monarchy_aimod = {
+	trigger = {
+		is_monarchy = yes
+	}
+	aggressive = 50
+}
+
+is_plutocrat_aimod = {
+	trigger = {
+		OR = {
+			government = plutocratic_republic
+			government = plutocratic_monarchy
+		}
+	}
+	aggressive = -100
+}
+
+is_diadochi_aimod = {
+	trigger = {
+		is_diadochus_trigger = yes
+		current_date <= 470.1.1
+	}
+	aggressive = 50
+	trustworthy = -25
+}
+
+is_parthia_formee_aimod = { #Also accounting for -10 tribal mod
+	trigger = {
+		country_culture = derbiccan
+		is_tribal = yes
+	}
+	aggressive = 100
+}
+
+is_sarmatia_aimod = { #Also accounting for -10 tribal mod
+	trigger = {
+		tag = SRM
+		is_tribal = yes
+	}
+	aggressive = 100
+}
+
+is_bactria_aimod = {
+	trigger = {
+		tag = BAC
+	}
+	aggressive = 150
+	trustworthy = -100 
+}
+
+is_axum_aimod = { #Negates -25 tribal mod
+	trigger = {
+		country_culture = aksumite
+		is_tribal = yes
+	}
+	aggressive = 25
+}
+
+is_formed_parthia_aimod = {
+	trigger = {
+		tag = PTH
+	}
+	aggressive = 350
+}
+
+has_horde_invasion = {
+	trigger = {
+		custom_tooltip = {
+			text = "parthian_invasion_aggressiveness_tt"
+			has_variable = horde_invasion_origin
+		}
+	}
+	aggressive = 1000
+}

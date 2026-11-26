@@ -1,0 +1,1122 @@
+# template unit_view_experience_bar
+# {
+# 	progresstexture = "gfx/interface/unit_view/experience_bar_green.dds"
+# 	noprogresstexture = "gfx/interface/unit_view/moral_bar_transparent.dds"
+# 	spriteType = Corneredtiled
+# 	size = { 5 38 }
+# 	direction = horizontal
+# }
+#
+# template unit_view_morale_bar
+# {
+# 	progresstexture = "gfx/interface/unit_view/experience_bar_green.dds"
+# 	noprogresstexture = "gfx/interface/unit_view/moral_bar_transparent.dds"
+# 	spriteType = Corneredtiled
+# 	size = { 5 38 }
+# 	direction = vertical
+# }
+
+
+template UnitCardsWide
+{
+	size = { 455 120 }
+	
+	item = {
+		
+		container = {
+			alwaystransparent = no
+			filter_mouse = all
+			tooltip = "[SubUnitCounts.GetTooltip]"
+			position = { 20 0 }
+			
+			using = UnitCardContents
+		}
+	}
+}
+
+template unit_action_item_36
+{
+	container = {
+		button = {
+			texture = "gfx/interface/buttons/button_square_40.dds"
+			onclick = "[UnitActionItem.Activate]"
+			enabled = "[UnitActionItem.CanActivate]"
+			tooltip = "[UnitActionItem.GetTooltip]"
+			shortcut = "[UnitActionItem.GetShortcut]"
+			oversound = "event:/SFX/UI/Generic/sfx_ui_generic_mouse_over"
+			clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_sub_tab"
+			alpha = "[TransparentIfFalse(UnitActionItem.CanActivate)]"
+			size = { 35 36 }
+			
+			
+			
+			icon = {
+				position = { 0 0 }
+				size = { 36 36 }
+				texture = "[UnitActionItem.GetTexture]"
+			}
+		}
+		
+		widget = {
+			size = { 0 6 }
+			position = { 0 40 }
+		}
+	}
+}
+
+template unit_action_item
+{
+	container = {
+		button = {
+			texture = "gfx/interface/buttons/button_square_40.dds"
+			onclick = "[UnitActionItem.Activate]"
+			enabled = "[UnitActionItem.CanActivate]"
+			tooltip = "[UnitActionItem.GetTooltip]"
+			shortcut = "[UnitActionItem.GetShortcut]"
+			oversound = "event:/SFX/UI/Generic/sfx_ui_generic_mouse_over"
+			clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_sub_tab"
+			alpha = "[TransparentIfFalse(UnitActionItem.CanActivate)]"
+			
+			
+			
+			icon = {
+				position = { 0 0 }
+				size = { 40 40 }
+				texture = "[UnitActionItem.GetTexture]"
+			}
+		}
+		
+		widget = {
+			size = { 0 6 }
+			position = { 0 40 }
+		}
+	}
+}
+
+template unit_action_item_round
+{
+	container = {
+		button = {
+			gfxtype = togglepushbuttongfx
+			
+			
+			texture = "gfx/interface/buttons/button_circle_40_toggle.dds"
+			onclick = "[UnitActionItem.Activate]"
+			enabled = "[UnitActionItem.CanActivate]"
+			tooltip = "[UnitActionItem.GetTooltip]"
+			down = "[UnitActionItem.IsActive]"
+			shortcut = "[UnitActionItem.GetShortcut]"
+			oversound = "event:/SFX/UI/Generic/sfx_ui_generic_mouse_over"
+			clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_click"
+			alpha = "[TransparentIfFalse(UnitActionItem.CanActivate)]"
+			
+			
+			shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+			
+			framesize = { 40 40 }
+			upframe = 1
+			uphoverframe = 1
+			uppressedframe = 1
+			downframe = 2
+			downhoverframe = 2
+			disableframe = 1
+			
+			icon = {
+				position = { -0 0 }
+				size = { 40 40 }
+				texture = "[UnitActionItem.GetTexture]"
+			}
+		}
+		
+		widget = {
+			size = { 0 6 }
+			position = { 0 40 }
+		}
+	}
+}
+
+template unit_action_item_diamond
+{
+	container = {
+		button = {
+			texture = "gfx/interface/buttons/button_diamond_40.dds"
+			onclick = "[UnitActionItem.Activate]"
+			enabled = "[UnitActionItem.CanActivate]"
+			tooltip = "[UnitActionItem.GetTooltip]"
+			shortcut = "[UnitActionItem.GetShortcut]"
+			oversound = "event:/SFX/UI/Generic/sfx_ui_generic_mouse_over"
+			clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_click"
+			alpha = "[TransparentIfFalse(UnitActionItem.CanActivate)]"
+			
+			icon = {
+				position = { 5 5 }
+				size = { 30 30 }
+				texture = "[UnitActionItem.GetTexture]"
+			}
+		}
+		widget = {
+			size = { 0 4 }
+			position = { 0 40 }
+		}
+	}
+}
+
+template unit_action_item_invis
+{
+	container = {
+		button = {
+			texture = "gfx/interface/tiles/cleaner_tile_l.dds"
+			alpha = 0.2
+			size = { 465 120 }
+			onclick = "[UnitActionItem.Activate]"
+			enabled = "[UnitActionItem.CanActivate]"
+			tooltip = "[UnitActionItem.GetTooltip]"
+			shortcut = "[UnitActionItem.GetShortcut]"
+			oversound = "event:/SFX/UI/Generic/sfx_ui_generic_mouse_over"
+			clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_click"
+		#alpha = "[TransparentIfFalse(UnitActionItem.CanActivate)]"
+		}
+	}
+}
+
+
+
+window = {
+	gfxtype = windowgfx
+	name = "single_unit_window"
+	parentanchor = top|left
+	#size = { 542 755 }
+	position = { 0 120 }
+	widgetanchor = top|left
+	using = small_window_type
+	movable = yes
+	
+	flowcontainer = {
+		direction = vertical
+		resizeparent = yes
+		ignoreinvisible = yes
+		
+		container = {
+			icon = {
+				texture = "gfx/interface/tiles/small_window_title_header_corners.dds"
+				spriteType = Corneredtiled
+				size = { 542 51 }
+				spriteborder = { 16 16 }
+				shaderfile = "gfx/FX/pdxgui_default.shader"
+			}
+			
+			flowcontainer = {
+				parentanchor = top|right
+				widgetanchor = top|right
+				position = { -150 10 }
+				ignoreinvisible = yes
+				
+				# icon = {
+				# 	texture = "gfx/bg/yellow.dds"
+				# 	size = { 64 30 }
+				# }
+				
+				icon = {
+					texture = "gfx/interface/icons/shared_icons/exiles.dds"
+					size = { 32 32 }
+					visible = "[SingleUnitWindow.GetSelectedUnit.IsExiled]"
+					tooltip = "[SingleUnitWindow.GetExileTooltip]"
+				}
+				
+				icon = {
+					texture = "gfx/interface/icons/shared_icons/retreating.dds"
+					size = { 32 32 }
+					visible = "[SingleUnitWindow.GetSelectedUnit.IsRetreating]"
+					tooltip = UNIT_RETREAT_TT
+				}
+			}
+			
+			margin_widget = {
+				size = { 80 40 }
+				position = { -215 6 }
+				margin = { 8 8 }
+				
+				parentanchor = top|right
+				widgetanchor = top|right
+				
+				
+				overlappingitembox = {
+					parentanchor = right
+					datamodel = "[SingleUnitWindow.GetSelectedUnit.GetTemporaryModifiers]"
+					position = { 0 -4 }
+					size = { 60 30 }
+					spacing = 5
+					
+					# icon = {
+					# 	texture = "gfx/bg/red.dds"
+					# 	size = { 60 30 }
+					# }
+					
+					item = {
+						modifier_icon = {
+							datacontext = "[TimedModifier.GetModifier]"
+							tooltip = "[TimedModifier.GetTooltip]"
+						}
+					}
+				}
+			}
+			
+			flowcontainer = {
+				position = { 398 8 }
+				spacing = 5
+				
+				dynamicgridbox = {
+					name = "objective_buttons"
+					flipdirection = yes
+					datamodel_wrap = 3
+					datamodel = "[SingleUnitWindow.GetObjectiveItems]"
+					item = {
+						using = unit_action_item_36
+					}
+				}
+			}
+			
+			square_close_button = {
+				name = "close_button"
+				position = { -4 5 }
+				parentanchor = top|right
+				shortcut = "close_window"
+				onclick = "[SingleUnitWindow.OnClose]"
+				tooltip = "CLOSE"
+			}
+			
+			container = {
+				container = {
+					
+					portrait_button = {
+						#visible = "[SingleUnitWindow.GetSelectedUnit.HasLeader]"
+						using = portrait_60_no_pop
+						name = "no_portrait"
+						position = { 12 53 }
+						parentanchor = top|left
+						onclick = "[SingleUnitWindow.OnCommanderClick]"
+						enabled = "[SingleUnitWindow.CanReplaceLeader]"
+						tooltip = "[SingleUnitWindow.GetReplaceLeaderInfo]"
+						datacontext = "[SingleUnitWindow.GetSelectedUnit.GetCommander]"
+					}
+					
+					portrait_button = {
+						visible = "[SingleUnitWindow.GetSelectedUnit.HasLeader]"
+						using = portrait_60_no_pop
+						name = "portrait"
+						position = { 12 53 }
+						parentanchor = top|left
+						datacontext = "[SingleUnitWindow.GetSelectedUnit.GetCommander]"
+						tooltip = "[SingleUnitWindow.GetCommanderTooltip]"
+					}
+					
+					
+					
+					button = {
+						position = { 56 136 }
+						size = { 36 36 }
+						onclick = "[SingleUnitWindow.OnCommanderClick]"
+						enabled = "[SingleUnitWindow.CanReplaceLeader]"
+						tooltip = "[SingleUnitWindow.GetReplaceLeaderInfo]"
+						texture = "gfx/interface/buttons/button_select_new_person.dds"
+						clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_sub_tab"
+						oversound = "event:/SFX/UI/Generic/sfx_ui_generic_mouse_over"
+					}
+					
+					container = {
+						visible = "[SingleUnitWindow.GetSelectedUnit.HasLeader]"
+						icon = {
+							position = { 30 11 }
+							using = icon_military
+							size = { 28 28 }
+						}
+						
+						textbox = {
+							text = "[SingleUnitWindow.GetSelectedUnit.GetCommander.GetMartial]"
+							using = MarbleButtonFontM
+							position = { 65 24 }
+						}
+					}
+					
+					container = {
+						visible = "[SingleUnitWindow.GetSelectedUnit.HasLeader]"
+						position = { 15 168 }
+						tooltip = "[SingleUnitWindow.GetSelectedUnit.GetCommander.GetLoyaltyToolTip]"
+						
+						icon = {
+							using = icon_loyalty
+							size = { 25 25 }
+							position = { 0 3 }
+						}
+						
+						# icon = {
+						# 	texture = "gfx/icons/arrows_color.dds"
+						# 	position = { 7 -7 }
+						# 	framesize = { 50 50 }
+						# 	frame = "[SingleUnitWindow.GetSelectedUnit.GetCommander.GetMonthlyLoyaltyFrame]"
+						# }
+						
+						textbox = {
+							position = { 45 0 }
+							size = { 30 30 }
+							alwaystransparent = yes
+							using = MarbleButtonFont
+							text = "[SingleUnitWindow.GetSelectedUnit.GetCommander.GetLoyalty|0]"
+						}
+					}
+					
+					editbox = {
+						position = { 93 6 }
+						size = { 245 34 }
+						align = left
+						name = "unit_name"
+						using = MarbleButtonFontM
+						text = "[SingleUnitWindow.GetSelectedUnit.GetName]"
+						ontextchanged = "[SingleUnitWindow.RenameUnit]"
+						focuspolicy = all
+						alwaystransparent = no
+						
+						visible = "[And(SingleUnitWindow.CanRenameUnit, IsDataModelEmpty(SingleUnitWindow.GetSelectedUnit.GetTemporaryModifiers))]"
+						multiline = no
+						
+						tooltip = "UNIT_NAME_TT"
+					}
+					
+					editbox = {
+						position = { 93 6 }
+						size = { 170 34 }
+						align = left
+						#name = "unit_name"
+						using = MarbleButtonFontM
+						text = "[SingleUnitWindow.GetSelectedUnit.GetName]"
+						ontextchanged = "[SingleUnitWindow.RenameUnit]"
+						focuspolicy = all
+						alwaystransparent = no
+						
+						visible = "[And(SingleUnitWindow.CanRenameUnit, Not(IsDataModelEmpty(SingleUnitWindow.GetSelectedUnit.GetTemporaryModifiers)))]"
+						multiline = no
+						
+						tooltip = "UNIT_NAME_TT"
+					}
+					
+					textbox = {
+						position = { 114 6 }
+						size = { 170 34 }
+						elide = right
+						using = MarbleButtonFontM
+						text = "[SingleUnitWindow.GetSelectedUnit.GetName]"
+						focuspolicy = all
+						alwaystransparent = no
+						#visible = "[Not(SingleUnitWindow.CanRenameUnit)]"
+						multiline = no
+						tooltip = "UNIT_NAME_NON_EDIT_TT"
+						visible = "[And( Not(SingleUnitWindow.CanRenameUnit),  Not(IsDataModelEmpty(SingleUnitWindow.GetSelectedUnit.GetTemporaryModifiers)))]"
+					}
+					
+					textbox = {
+						position = { 114 6 }
+						size = { 245 34 }
+						elide = right
+						using = MarbleButtonFontM
+						text = "[SingleUnitWindow.GetSelectedUnit.GetName]"
+						focuspolicy = all
+						alwaystransparent = no
+						#visible = "[Not(SingleUnitWindow.CanRenameUnit)]"
+						multiline = no
+						tooltip = "UNIT_NAME_NON_EDIT_TT"
+						visible = "[And( Not(SingleUnitWindow.CanRenameUnit),  IsDataModelEmpty(SingleUnitWindow.GetSelectedUnit.GetTemporaryModifiers))]"
+					}
+					
+					
+					
+					# textbox = {
+					# 	position = { 494 14 }
+					# 	autoresize = yes
+					# 	using = MarbleButtonFontS
+					# 	text = "[SingleUnitWindow.GetSelectedUnit.GetLocation.GetName]"
+					# 	tooltip = UNIT_LOCATION_TT
+					# 	widgetanchor = top|right
+					# }
+					
+					container = {
+						position = { 93 58 }
+						
+						icon = {
+							name = "progressbar_frame"
+							spriteType = Corneredtiled
+							spriteborder = { 2 5 }
+							size = { 11 142 }
+							texture = "gfx/interface/tiles/progressbar_green_frame.dds"
+						}
+						
+						progressbar = {
+							using = progressbar_green_vertical
+							position = { 2 2 }
+							size = { 7 138 }
+							value = "[FixedPointToFloat(SingleUnitWindow.GetSelectedUnit.GetMoralePercent)]"
+							tooltip = [SingleUnitWindow.GetSelectedUnit.GetMoraleTooltip]
+						}
+					}
+					
+					container = {
+						position = { 105 56 }
+						
+						visible = "[SingleUnitWindow.GetSelectedUnit.IsArmy]"
+						tooltip = "[SingleUnitWindow.GetSelectedUnit.GetFoodSupplyInformation]"
+						
+						icon = {
+							name = "food_bar_frame"
+							position = { 10 2 }
+							spriteborder = { 1 5 }
+							size = { 11 107 }
+							texture = "gfx/interface/tiles/morale_progress_bar_frame.dds"
+							spriteType = Corneredtiled
+							
+							progressbar = {
+								name = "foodbar"
+								position = { 3 2 }
+								size = { 7 103 }
+								visible = "[SingleUnitWindow.GetSelectedUnit.CanGetFoodFromLocation]"
+								using = progressbar_green_vertical
+								value = "[SingleUnitWindow.GetSelectedUnit.GetFoodPercentage]"
+							}
+							progressbar = {
+								name = "foodbar_negative"
+								position = { 3 2 }
+								size = { 7 103 }
+								visible = "[Not(SingleUnitWindow.GetSelectedUnit.CanGetFoodFromLocation)]"
+								using = progressbar_red_vertical
+								value = "[SingleUnitWindow.GetSelectedUnit.GetFoodPercentage]"
+							}
+						}
+						
+						icon = {
+							position = { 2 112 }
+							size = { 28 28 }
+							texture = "gfx/interface/icons/shared_icons/food_capacity.dds"
+						}
+					}
+					
+					icon = {
+						texture = "gfx/icons/hidden.dds"
+						position = { 6 9 }
+						visible = "[Not(SingleUnitWindow.GetSelectedUnit.IsVisibleToAi)]"
+						tooltip = [SingleUnitWindow.GetSelectedUnit.GetIsVisibleToAiTooltip]
+					}
+					
+					icon = {
+						texture = "gfx/icons/revealed.dds"
+						position = { 6 9 }
+						visible = [SingleUnitWindow.GetSelectedUnit.IsVisibleToAi]
+						tooltip = [SingleUnitWindow.GetSelectedUnit.GetIsVisibleToAiTooltip]
+					}
+				}
+				
+				icon = {
+					texture = "gfx/bg/shadow_right.dds"
+					size = { 8 157 }
+					position = { 220 46 }
+				}
+				
+				flowcontainer = {
+					direction = vertical
+					position = { 145 55 }
+					spacing = 12
+					visible = "[SingleUnitWindow.GetSelectedUnit.IsArmy]"
+					
+					# background = {
+					# 	name = "bg"
+					# 	texture = "gfx/interface/tiles/list_slot_corner_tiles.dds"
+					# 	spriteType = Corneredtiled
+					# 	position = { 5 0 }
+					# 	spriteborder = { 10 10 }
+					# 	shaderfile = "gfx/FX/pdxgui_default.shader"
+					# 	margin_right = 12
+					# 	margin_left = 8
+					# 	margin_bottom = 7
+					# }
+					
+					textbox = {
+						autoresize = yes
+						margin_left = 6
+						margin_bottom = 2
+						using = MarbleButtonFontM
+						parentanchor = hcenter
+						align = center
+						text = "[SingleUnitWindow.GetSelectedUnit.GetVisualStrength]"
+						tooltip = "[SingleUnitWindow.GetSelectedUnit.GetStrengthTooltip]"
+					}
+					
+					container = {
+						tooltip = "Unit weight before modifiers"
+						icon = {
+							texture = "gfx/interface/icons/shared_icons/supply_limit.dds"
+							size = { 23 23 }
+							position = { 1 0 }
+							alpha = 0.5
+						}
+						
+						textbox = {
+							position = { 35 -2 }
+							autoresize = yes
+							using = MarbleButtonFont
+							text = "[SingleUnitWindow.GetSelectedUnit.GetTotalAttritionWeight|1]"
+							alpha = 0.5
+						}
+						widget = {
+							size = { 0 27 }
+						}
+					}
+					
+					container = {
+						tooltip = [SingleUnitWindow.GetSelectedUnit.GetAttritionTooltip]
+						alpha = "[TransparentIfZero(SingleUnitWindow.GetSelectedUnit.GetAttrition)]"
+						icon = {
+							using = icon_attrition
+							size = { 26 26 }
+						}
+						
+						textbox = {
+							position = { 35 -2 }
+							autoresize = yes
+							using = MarbleButtonFont
+							text = "[SingleUnitWindow.GetSelectedUnit.GetAttrition|1]"
+						}
+					}
+					
+					container = {
+						alpha = "[TransparentIfZero(SingleUnitWindow.GetSelectedUnit.GetMaintenanceCost)]"
+						tooltip = "MAINTENANCE_UNIT"
+						icon = {
+							position = { -2 -2 }
+							using = icon_treasury
+							size = { 28 28 }
+						}
+						
+						textbox = {
+							position = { 35 0 }
+							autoresize = yes
+							using = MarbleButtonFont
+							text = "[SingleUnitWindow.GetSelectedUnit.GetMaintenanceCost|1]"
+						}
+					}
+				}
+				
+				flowcontainer = {
+					direction = vertical
+					position = { 125 55 }
+					spacing = 12
+					visible = "[Not(SingleUnitWindow.GetSelectedUnit.IsArmy)]"
+					
+					# background = {
+					# 	name = "bg"
+					# 	texture = "gfx/interface/tiles/list_slot_corner_tiles.dds"
+					# 	spriteType = Corneredtiled
+					# 	position = { 5 0 }
+					# 	spriteborder = { 10 10 }
+					# 	shaderfile = "gfx/FX/pdxgui_default.shader"
+					# 	margin_right = 12
+					# 	margin_left = 8
+					# 	margin_bottom = 7
+					# }
+					
+					textbox = {
+						autoresize = yes
+						margin_left = 6
+						margin_bottom = 2
+						using = MarbleButtonFontM
+						parentanchor = hcenter
+						align = center
+						text = "[SingleUnitWindow.GetSelectedUnit.GetVisualStrength]"
+						tooltip = "[SingleUnitWindow.GetSelectedUnit.GetStrengthTooltip]"
+					}
+					
+					container = {
+						tooltip = "Unit weight before modifiers"
+						icon = {
+							texture = "gfx/interface/icons/shared_icons/supply_limit.dds"
+							size = { 23 23 }
+							position = { 1 0 }
+							alpha = 0.5
+						}
+						
+						textbox = {
+							position = { 35 -2 }
+							autoresize = yes
+							using = MarbleButtonFont
+							text = "[SingleUnitWindow.GetSelectedUnit.GetTotalAttritionWeight|1]"
+							alpha = 0.5
+						}
+						widget = {
+							size = { 0 27 }
+						}
+					}
+					
+					container = {
+						tooltip = [SingleUnitWindow.GetSelectedUnit.GetAttritionTooltip]
+						alpha = "[TransparentIfZero(SingleUnitWindow.GetSelectedUnit.GetAttrition)]"
+						icon = {
+							using = icon_attrition
+							size = { 26 26 }
+						}
+						
+						textbox = {
+							position = { 35 -2 }
+							autoresize = yes
+							using = MarbleButtonFont
+							text = "[SingleUnitWindow.GetSelectedUnit.GetAttrition|1]"
+						}
+					}
+					
+					container = {
+						alpha = "[TransparentIfZero(SingleUnitWindow.GetSelectedUnit.GetMaintenanceCost)]"
+						tooltip = "MAINTENANCE_UNIT"
+						icon = {
+							position = { -2 -2 }
+							using = icon_treasury
+							size = { 28 28 }
+						}
+						
+						textbox = {
+							position = { 35 0 }
+							autoresize = yes
+							using = MarbleButtonFont
+							text = "[SingleUnitWindow.GetSelectedUnit.GetMaintenanceCost|1]"
+						}
+					}
+				}
+				
+				flowcontainer = {
+					direction = horizontal
+					position = { 226 58 }
+					# First Row: Reorg!
+					
+					#Second Row: Actions
+					dynamicgridbox = {
+						name = "action_buttons"
+						flipdirection = no
+						datamodel_wrap = 3
+						datamodel = "[SingleUnitWindow.GetActionItems]"
+						item = {
+							using = unit_action_item
+						}
+					}
+				}
+				
+				dynamicgridbox = {
+					name = "toggle_buttons"
+					position = { 396 60 }
+					flipdirection = yes
+					datamodel_wrap = 2
+					datamodel = "[SingleUnitWindow.GetToggleItems]"
+					item = {
+						using = unit_action_item_round
+					}
+				}
+				
+				dynamicgridbox = {
+					position = { 486 60 }
+					name = "reorg_buttons"
+					flipdirection = yes
+					datamodel_wrap = 1
+					datamodel = "[SingleUnitWindow.GetReorganisationItems]"
+					item = {
+						using = unit_action_item_diamond
+					}
+				}
+				
+				container = {
+					position = { 16 201 }
+					
+					icon = {
+						texture = "gfx/interface/tiles/list_slot_corner_tiles.dds"
+						spriteType = Corneredtiled
+						spriteborder = { 10 10 }
+						size = { 465 118 }
+						shaderfile = "gfx/FX/pdxgui_default.shader"
+						position = { 0 3 }
+					}
+					
+					icon = {
+						texture = "gfx/interface/icons/unit_actions/create_new_unit.dds"
+						alpha = 0.15
+						size = { 90 90 }
+						parentanchor = center
+						position = { 150 0 }
+					}
+					scrollarea = {
+						size = { 464 120 }
+						scrollbarpolicy_horizontal = always_off
+						scrollbarpolicy_vertical = always_off
+						
+						scrollwidget = {
+							dynamicgridbox = {
+								position = { 0 5 }
+								name = "reorg_buttons_2"
+								flipdirection = yes
+								datamodel_wrap = 1
+								datamodel = "[SingleUnitWindow.GetReorganisationItems]"
+								item = {
+									using = unit_action_item_invis
+								}
+							}
+						}
+					}
+					
+					overlappingitembox = {
+						using = UnitCardsWide
+						name = "unit_types_grid"
+						position = { 5 8 }
+						datamodel = "[SingleUnitWindow.GetSubUnitCounts]"
+					}
+					
+					button = {
+						texture = "gfx/interface/buttons/button_square_40.dds"
+						visible = "[SingleUnitWindow.IsShowAll]"
+						onclick = "[SingleUnitWindow.ToggleShowAll]"
+						clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_click"
+						oversound = "event:/SFX/UI/Generic/sfx_ui_generic_mouse_over"
+						tooltip = SHOW_ALL_UNIT_TYPES
+						position = { 0 105 }
+						size = { 22 22 }
+						icon = {
+							texture = "gfx/icons/visible.dds"
+							size = { 18 18 }
+							parentanchor = center
+							alpha = 0.8
+						}
+					}
+					
+					button = {
+						texture = "gfx/interface/buttons/button_square_40.dds"
+						visible = "[Not(SingleUnitWindow.IsShowAll)]"
+						onclick = "[SingleUnitWindow.ToggleShowAll]"
+						clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_click"
+						oversound = "event:/SFX/UI/Generic/sfx_ui_generic_mouse_over"
+						position = { 0 105 }
+						size = { 22 22 }
+						tooltip = SHOW_ONLY_UNIT_TYPES
+						icon = {
+							texture = "gfx/icons/invisible.dds"
+							size = { 18 18 }
+							parentanchor = center
+							alpha = 0.8
+						}
+					}
+				}
+			}
+		}
+		
+		widget = {
+			size = { 496 30 }
+			
+			
+			widget = {
+				visible = "[SingleUnitWindow.GetSelectedUnit.HasLeader]"
+				position = { 15 -7 }
+				size = { 90 40 }
+				parentanchor = top|left
+				widgetanchor = top|left
+				tooltip = "[SingleUnitWindow.GetSelectedUnit.GetCommander.GetLoyaltyGainToolTip]"
+				
+				icon = {
+					texture = "gfx/interface/icons/modifiers/loyalty_gain_chance.dds"
+					size = { 25 25 }
+					position = { 10 6 }
+				}
+				
+				textbox = {
+					position = { 38 0 }
+					size = { 30 30 }
+					alwaystransparent = yes
+					using = MarbleButtonFont
+					text = "[SingleUnitWindow.GetSelectedUnit.GetCommander.GetLoyaltyGainChanceValue|2%]"
+				}
+			}
+			
+			widget = {
+				visible = "[SingleUnitWindow.GetSelectedUnit.HasLeader]"
+				position = { 110 -7 }
+				size = { 70 40 }
+				parentanchor = top|left
+				widgetanchor = top|left
+				tooltip = "[SingleUnitWindow.GetSelectedUnit.GetEnslavementEffiencyTooltip]"
+				
+				
+				icon = {
+					texture = "gfx/interface/icons/modifiers/enslavement_efficiency.dds"
+					size = { 25 25 }
+					position = { 5 6 }
+				
+				}
+				
+				textbox = {
+					position = { 36 0 }
+					size = { 30 30 }
+					alwaystransparent = yes
+					using = MarbleButtonFont
+					text = "[SingleUnitWindow.GetSelectedUnit.GetEnslavementEffiencyUI|0%]"
+				}
+			}
+			
+			widget = {#flank
+				position = { 0 -5 }
+				size = { 148 40 }
+				parentanchor = right
+				
+				dynamicgridbox = {
+					size = { 100 200 }
+					flipdirection = yes
+					datamodel = "[SingleUnitWindow.GetPreferredUnitItems]"
+					
+					item = {
+						widget = {
+							size = { 33 32 }
+							
+							button = {
+								position = { 0 1 }
+								size = { 34 34 }
+								texture = "gfx/interface/buttons/button_square_42.dds"
+								#	align = center|nobaseline
+								parentanchor = top|left
+								clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_close"
+								oversound = "event:/SFX/UI/Generic/sfx_ui_generic_mouse_over"
+								onclick = "[PreferredUnitItem.OnClick]"
+								enabled = "[PreferredUnitItem.CanClick]"
+								tooltip = "[PreferredUnitItem.GetTooltip]"
+								
+								icon = {
+									position = { 3 2 }
+									size = { 28 28 }
+									texture = "[GetSubUnitIcon(PreferredUnitItem.GetType.GetType)]"
+								}
+							}
+						}
+						
+						button = {
+							size = { 35 35 }
+							texture = "[GetSubUnitIcon(PreferredUnitItem.GetType.GetType)]"
+							tooltip = "[PreferredUnitItem.GetTooltip]"
+							onclick = "[PreferredUnitItem.OnClick]"
+							enabled = "[PreferredUnitItem.CanClick]"
+							clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_sub_tab"
+							oversound = "event:/SFX/UI/Generic/sfx_ui_generic_mouse_over"
+						}
+					}
+				}
+				
+				button = {
+					position = { 100 1 }
+					texture = "gfx/interface/buttons/button_square_42.dds"
+					tooltip = "[SingleUnitWindow.GetFlankTooltip]"
+					enabled = "[SingleUnitWindow.CanToggleFlankSize]"
+					onclick = [SingleUnitWindow.ToggleFlankSize]
+					size = { 34 34 }
+					
+					oversound = "event:/SFX/UI/Generic/sfx_ui_generic_mouse_over"
+					clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_click"
+					
+					textbox = {
+						parentanchor = center
+						size = { 30 30 }
+						position = { 0 2 }
+						align = center|nobaseline
+						alwaystransparent = yes
+						using = MarbleButtonFontL
+						text = "[SingleUnitWindow.GetSelectedUnit.GetDesiredFlankSize]"
+					}
+				}
+			}
+			
+			button = {
+				position = { 185 0 }
+				name = "hide_army"
+				size = { 140 30 }
+				#parentanchor = hcenter
+				onclick = "[PdxGuiWidget.Hide]"
+				onclick = "[PdxGuiWidget.AccessParent.AccessParent.FindChild('army_list').Hide]"
+				onclick = "[PdxGuiWidget.AccessParent.FindChild('show_army').Show]"
+				
+				tooltip = "Hide unit list"
+				
+				button = {
+					size = { 100% 100% }
+					texture = "gfx/interface/tiles/cleaner_tile_l.dds"
+					alpha = 0.2
+					alwaystransparent = yes
+				}
+				
+				icon = {
+					texture = "gfx/icons/up.dds"
+					parentanchor = center
+				}
+			}
+			
+			button = {
+				visible = no
+				position = { 185 0 }
+				#parentanchor = hcenter
+				name = "show_army"
+				size = { 140 30 }
+				onclick = "[PdxGuiWidget.Hide]"
+				onclick = "[PdxGuiWidget.AccessParent.AccessParent.FindChild('army_list').Show]"
+				onclick = "[PdxGuiWidget.AccessParent.FindChild('hide_army').Show]"
+				
+				tooltip = "Show unit list"
+				
+				button = {
+					size = { 100% 100% }
+					texture = "gfx/interface/tiles/cleaner_tile_l.dds"
+					alpha = 0.2
+					alwaystransparent = yes
+				}
+				
+				icon = {
+					texture = "gfx/icons/down.dds"
+					parentanchor = center
+				}
+			}
+		}
+		
+		
+		container = {
+			name = "army_list"
+			scrollarea = {
+				position = { 21 0 }
+				maximumsize = { 500 550 }
+				#margin = { 15 50 }
+				scrollbarpolicy_horizontal = always_off
+				
+				scrollbar_vertical = {
+					using = MarbleScrollBar
+				}
+				
+				scrollwidget = {
+					dynamicgridbox = {
+						resizeparent = yes
+						name = "subunits_grid"
+						#size = { 380 200 }
+						
+						datamodel = "[SingleUnitWindow.GetSelectedUnit.GetSubUnits]"
+						
+						item = {
+							widget = {
+								size = { 500 46 }
+								container = {
+									position = { 0 5 }
+									
+									
+									icon = {
+										texture = "gfx/interface/unit_view/unit_background.dds"
+										size = { 490 42 }
+										visible = "[SubUnit.IsRegular]"
+										tooltip = "[SubUnit.GetCategoryDescription]"
+									}
+									icon = {
+										texture = "gfx/interface/unit_view/unit_background_merc.dds"
+										size = { 490 42 }
+										tooltip = "[SubUnit.GetCategoryDescription]"
+										visible = "[SubUnit.IsMercenary]"
+									}
+									
+									
+									icon = {
+										texture = "gfx/interface/unit_view/unit_background_migration.dds"
+										size = { 490 42 }
+										visible = "[SubUnit.IsMigration]"
+										tooltip = "[SubUnit.GetCategoryDescription]"
+									}
+									
+									
+									icon = {
+										texture = "gfx/interface/unit_view/unit_background_clan.dds"
+										size = { 490 42 }
+										visible = "[SubUnit.IsClanRetinue]"
+										tooltip = "[SubUnit.GetCategoryDescription]"
+									}
+									
+									
+									icon = {
+										position = { 14 -3 }
+										size = { 46 46 }
+										texture = "gfx/interface/unit_view/unit_card_square.dds"
+										icon = {
+											position = { 0 0 }
+											size = { 40 40 }
+											texture = "[GetSubUnitIcon(SubUnit.GetType)]"
+											tooltip = "[SubUnit.GetDescription]"
+											parentanchor = vcenter|hcenter
+										}
+									}
+									
+									
+									
+									# textbox = {
+									# 	position = { 102 5 }
+									# 	autoresize = yes
+									# 	using = GoldenFontL
+									# 	text = "[SubUnit.GetName]"
+									# 	tooltip = "[SubUnit.GetDescription]"
+									# }
+									
+									textbox = {
+										position = { 90 6 }
+										autoresize = yes
+										using = GoldenFontS
+										text = "[SubUnit.GetTypeName]"
+										tooltip = "[SubUnit.GetTypeDescription]"
+									}
+									
+									icon = {
+										using = icon_loyalty
+										visible = "[SubUnit.HasPersonalLoyalty]"
+										tooltip = "[SubUnit.GetLoyaltyInformation]"
+										size = { 28 28 }
+										position = { 385 5 }
+									}
+									
+									icon = {
+										texture = "gfx/interface/unit_view/experience_frame.dds"
+										position = { 56 -3 }
+									}
+									
+									progressbar = {
+										using = unit_view_experience_bar
+										position = { 61 1 }
+										value = "[FixedPointToFloat(SubUnit.GetExperience)]"
+										tooltip = "[SubUnit.GetExperienceInfo]"
+									}
+									
+									icon = {
+										texture = "gfx/interface/unit_view/experience_frame.dds"
+										position = { 66 -3 }
+									}
+									
+									progressbar = {
+										using = unit_view_morale_bar
+										position = { 71 1 }
+										value = "[FixedPointToFloat(SubUnit.GetMoralePercent)]"
+										tooltip = "[SubUnit.GetMoraleInfo]"
+									}
+									
+									textbox = {
+										position = { -35 7 }
+										autoresize = yes
+										using = GoldenFontS
+										parentanchor = top|right
+										text = "[SubUnit.GetStrength]"
+										tooltip = "[SubUnit.GetStrengthDescription]"
+									}
+								}
+							
+							}
+						}
+					}
+				}
+			}
+		}
+		widget = {
+			size = { 0 18 }
+		}
+	}
+}

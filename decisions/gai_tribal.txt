@@ -1,0 +1,44 @@
+﻿#This is part of Glavius AI mod. Props to the author he is a really good modder.
+
+country_decisions = {
+	gai_become_tribal_kingdom = {
+		potential = {
+			num_of_cities >= 125
+			government = tribal_chiefdom
+			is_ai = yes
+		}
+		allow = {
+			always = yes
+		}
+		ai_allow = {
+			custom_tooltip = {
+				text = cannot_stop_migrating_tooltip 
+				NOT = {
+					any_unit = {
+						num_of_migrants > 0
+					}
+				}
+			}
+			centralization > 25
+			custom_tooltip = {
+				text = tribal_reform_decision_trigger_tt
+				NOT = {
+					any_character = {
+						is_clan_chief = yes
+						loyalty < 33
+					}
+				}
+			}
+		}
+		effect = {
+			add_political_influence = influence_large
+			remove_stability_effect = yes
+			change_government = tribal_kingdom
+			switch_government_type_event_clearup_effect = yes
+		}
+		
+		ai_will_do = {
+			base = 100
+		}
+	}
+}

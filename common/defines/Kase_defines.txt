@@ -1,0 +1,137 @@
+﻿NGame = {
+	MIN_MERCENARIES_PER_REGION = 1
+	MERCENARY_BASE_AMOUNT = 1
+	MERCENARY_PER_POP_SCALE = 0.01
+}
+
+NCountry = {
+	FORT_MAINTENANCE = 0.20
+	NAVAL_MAINTENANCE_FACTOR = 0.1
+	MERCENARY_MAINTENANCE = 1.33
+	DISBAND_PAYOFF_FACTOR = 0.175
+	
+
+	BASE_NAVAL_RANGE = 2000
+}
+
+NCombat = {
+	MORALE_COLLAPSE_THRESHOLD = 0.3
+
+	DAYS_PER_PHASE = 30
+	DAYS_PER_SIEGE_PHASE = 25
+	DAYS_PER_SIEGE_PHASE_WITHOUT_FORT = 10
+
+	FORT_FLIPPING_TIME = 200
+	
+	COMBAT_DAMAGE_MULT = 0.01
+	
+	LAND_STRENGTH_DAMAGE_MODIFIER = 0.175
+	NAVAL_STRENGTH_DAMAGE_MODIFIER = 0.35
+	LAND_MORALE_DAMAGE_MODIFIER = 0.85
+	NAVAL_MORALE_DAMAGE_MODIFIER = 2.5
+	
+	BASE_MORALE_DAMAGE = 2
+}
+
+NUnit = {
+	COHORT_SIZE = 1000
+
+	DISBAND_MANPOWER_RESTORE = 0.8
+	
+	MONTHS_OF_FOOD_FOR_DETACHED_SUPPORT = 12
+	
+	LAND_MORALE = 2.8
+	NAVAL_MORALE = 2.5
+}
+
+NCharacter = {	
+	BASE_FERTILITY = 0.16
+	MAX_FERTILITY = 0.24
+	
+	ADDITIONAL_CHILDREN_FOREIGN_FAMILY = -1
+	IDEAL_CHILD_PER_FAMILY = 5
+
+	TRAIT_GENERATION_CAP = 8
+	TRAIT_MILITARY_LIMIT = 3
+	TRAIT_PERSONALITY_LIMIT = 6
+}
+
+NDiplomacy = {
+	MAX_ANNEX_SIZE = 3
+	
+	PEACE_RELEASE_NATION_FACTOR = 2
+	PEACE_CANCEL_SUBJECT_FACTOR = 2
+	PEACE_BECOME_SUBJECT_FACTOR = 2
+	
+	IMPROVE_RELATION_SUBJECT_FACTOR = 0.5 #Subjects have a maximum this times higher.
+	
+	WARGOAL_MAX_BONUS = 20
+	
+	WAR_JOIN_DEADLINE_MONTHS = 18
+}
+
+NAI = {
+	#Performance and search
+	SEA_ACCESS_DEPTH = 4 #Search depth over sea provinces for e.g. incresed prio to take coastal provinces. (Divided by 2 for local powers.)
+	IDLE_DEPTH = 180 #Depth of tactical search while idle.
+	OVERCROWD_LIMIT = 3.5 #AI tries to heavily avoid a ratio of friendly units to enemies above this. Recommend to keep above STRIKE_TEAM_ADVANTAGE.
+
+	#Planning
+	FAST_PLANNED_WAR_MONTHS = 16 #Increasing this makes AI more tolerant of choosing long wars.
+	MAX_WAR_DIFFICULTY_INCREASE = 60 #% more difficult the war is allowed to be at the deadline than at its inception.
+	TRADITION_LOOKAHEAD = 2 #How many traditions ahead does AI look when weighting their effects multiplicatively (also applies to script weights).
+	
+	#Misc.
+	HISTORICAL_UNIT_FACTOR = 2 #Multiplier for AI selecting a unit on the basis that it's scripted in military philosophy. For no effect, leave at 1.
+
+	#Economy
+	LOYALTY_BUDGET = 2 #W.r.t. to available loyalty increasing character interactions and current income rates, this is the maximum percentage allowed to invested into characters with a negative outlook (decreasing loyalty).
+	NAVY_BUDGET = 18 #Max fixed cost per month in percent.
+	ARMY_BUDGET = 60
+	FORT_BUDGET = 20
+	STABILITY_TARGET = 64 #Amount of desired Stability AI will try to reach
+	ARMY_BUDGET_MANPOWER_REDUCTION = 0 #Percent of reduction in max army size for building troops due to manpower pool getting empty.
+	
+	#Battle
+	RETREAT_MAX_MORALE = 85 #If having morale above this percentage, don't retreat.
+	IGNORE_STRENGTH_RATIO = 0.05 #AI mostly ignores enemies this much smaller than themselves in terms of prioritization.
+	
+	#Forts
+	PLACE_FORT_BORDER_FACTOR = 2 #Is on border 1/0 multiplied by this.
+	PLACE_FORT_COAST_FACTOR = -2 #Is on cost 1/0 multiplied by this.
+	PLACE_FORT_PORT_FACTOR = 1 #Is on cost 1/0 multiplied by this.
+	PLACE_FORT_DISTANCE_FACTOR = 2 #Distance in provinces to nearest fort multiplied by this.
+	PLACE_FORT_CAPITAL_FACTOR = 1 #Capital 1/0 multiplied by this.
+	PLACE_FORT_TERRAIN_FACTOR = 0 #Def bonus multiplied by this.
+	PLACE_FORT_RIVER_FACTOR = 0 #River 1/0 multiplied by this.
+	PLACE_FORT_LEVEL_FACTOR = -1 #Existing fort level multiplied by this.
+	PLACE_FORT_PROVINCE_CAPITAL_FACTOR = 8 #Forts in province capitals.
+	PLACE_ROAD_MIN_DISTANCE = 2 #Minimum distance from one road endpoint to another.
+	DISBAND_FORTS_CAPITAL_BIAS = -1 # More likely to choose Forts in capital city to disband first
+	
+	#Recruitment
+	RECRUIT_SUPPORT_FOOD_MONTHS = 72 #Target months of food for an army.
+	
+	#Unit composition
+	MAX_FLANK = 20 #Max % flanking units (to be kept at country wide basis and if possible on army basis)
+	MAX_RANGED = 20 #Max % second line units (to be kept at country wide basis and if possible on army basis)
+	
+	#Peace
+	PEACE_ACCEPTANCE_MONTHS_OF_WAR = 84 #Maximum months of war (and coincidentally, maximum modifier).
+	PEACE_ACCEPTANCE_CAPITAL = 30
+	PEACE_ACCEPTANCE_SUBSTANTIAL_LAND_PERCENTAGE = 50 #Percentage of cities lost for treaty demand to be classified as "substantial". Set to above 100 to effectively disable.
+
+	#Spam
+	START_DATE_DIPLOMACY_REDUCTION_MONTHS = 0 #AI does war declarations and some other diplo actions less frequently during these months.
+
+	#War declarations
+	WAR_BORDERGORE_FACTOR = 0.3 #The higher this value is the more AI prioritizes targets based on how less likely conquering their provinces is to cause bordergore and snakes. Not really a factor in the multiplicative sense.
+	EAGERNESS_EXTERNAL_MANPOWER_FACTOR = 0 #How much manpower advantage over neighbors matters vs. %MP of max for eagerness to declare war.
+	WAR_OPPORTUNISM_FACTOR = 0.1 #Separate code path for reactive war declarations.
+	WAR_NEIGHBOR_FACTOR = 30 #Scaled weight to declare war on neighbors.
+	WAR_TARGET_NEIGHBOR_FACTOR = 5 #Weight to declare on a target adjacent to a past or present target.
+	WAR_NEXT_TO_ENEMY_FACTOR = 1 #Scaling weight for target next to enemy being fought.
+	WAR_INNER_FACTOR = 500 #Scaled weight to declare war on inner countries (e.g. OPMs) inside AI country.
+	WAR_CASUS_BELLI_FACTOR = 40 #Scaled weight for having temporary CB.
+	WAR_CLAIM_FACTOR = 1800 #Scaled weight for having permanent CB/claim.
+}

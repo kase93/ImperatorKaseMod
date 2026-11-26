@@ -1,0 +1,8 @@
+﻿color = rgb { 208 229 206 }
+
+gender_equality = no
+
+ship_names = {
+	BoatyMcBoatface
+	#culture female names - perhaps to be replaced
+}

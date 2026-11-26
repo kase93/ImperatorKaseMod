@@ -1,0 +1,7 @@
+﻿color = rgb { 33 145 22 }
+
+gender_equality = no
+
+ship_names = {
+	#
+}

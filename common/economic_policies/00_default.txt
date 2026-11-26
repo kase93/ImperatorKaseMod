@@ -1,0 +1,322 @@
+﻿# These are hardcoded connections!
+
+#ai_will_do applies to default; ai_will_do_low and ai_will_do_high apply to low and high respectively
+#If no ai_will_do has been supplied or all returning a weight <= 0, AI will try to compute best modifier according to plan and use that.
+
+income_tax = {
+	low = {
+		global_tax_modifier = -0.50
+		global_unrest = -1
+	}
+	default = {
+	}
+	
+	high = {
+		global_slaves_output = 0.1
+		research_points_modifier = -0.2
+	}
+	
+	ai_will_do_low = {
+		modifier = {
+			add = 150
+			treasury > 40
+			war = no
+			OR = {
+				has_aggressive_expansion >= 15 #Above this AI is pretty much guranteed to have decreasing loyalty
+				any_country_state = {
+					percent >= 0.10
+					state_level_loyalty < 60
+				}#AI is very unstable and needs to recover more
+				any_country_state = {
+					percent >= 0.15
+					state_level_loyalty < 100
+				}
+			}
+		}
+	}#More than 15% of states have lost loyalty. This provices -1 unrest and is good for loyalty.
+	
+	ai_will_do = {
+		modifier = {
+			add = 100
+			OR = {
+				any_country_state = {
+					percent >= 0.85
+					state_level_loyalty = 100
+				}#AI in a good state
+				AND = {
+					has_aggressive_expansion < 15
+					any_country_state = {
+						percent >= 0.75
+						state_level_loyalty >= 60
+					}
+				}#AI has recovered enough to increase taxes
+			}
+		}
+	}
+	
+	ai_will_do_high = {
+		modifier = {
+			add = 15
+			treasury < 700
+		}#AI is low on money!
+		modifier = {
+			add = 15
+			war = no
+			NOT = { treasury > 10000 } 
+			has_aggressive_expansion < 10
+			any_owned_province = {
+				percent < 0.70
+				free_building_slots = 0
+			}
+			any_country_state = {
+				percent >= 0.80
+				state_level_loyalty > 80
+			}
+		}#States are loyal and at least 30% of controlled provinces need buildings built.
+	}
+}
+
+income_commerce = {
+	low = {
+		global_export_commerce_modifier = 0.2
+		global_import_commerce_modifier = -0.15
+	}
+	default = {
+		global_capital_trade_routes = 4
+	}
+	high = {
+		global_export_commerce_modifier = -0.15
+		global_import_commerce_modifier = 0.33
+	}
+	
+	ai_will_do_low = {
+		modifier = {
+			add = 20
+		}
+	}#Superior to all other options.
+}
+
+income_tribute = {
+	low = {
+		tribute_income_modifier = -0.33
+		subject_opinions = 50
+	}
+	default = {
+	}
+	high = {
+		tribute_income_modifier = 0.25
+		subject_opinions = -50
+	}
+}
+
+expense_army = {
+	war_minimum = default
+
+	low = {
+		non_retinue_morale_modifier = -0.8
+		army_maintenance_cost = -0.33
+	}
+	default = {
+	}
+	high = {
+		non_retinue_morale_modifier = 0.1
+		army_maintenance_cost = 0.5
+	}
+	
+	ai_will_do_low = {
+		modifier = {
+			add = 5
+			months_to_war >= 16
+			threat_in_owned_land < 1
+			num_of_controlled_cities = num_of_cities
+		}
+		modifier = {
+			add = -20
+			any_neighbour_country = {
+				is_ai = no
+				NOT = { alliance_with = root }
+				NOT = { is_subject_of = root }
+			}
+		}
+		modifier = {
+			add = 10
+			num_of_controlled_cities = num_of_cities
+			threat_in_owned_land < 1
+			months_to_war >= 16
+			distress_level = relaxed
+			safety >= 85
+		}
+	}
+	
+	ai_will_do = {
+		modifier = {
+			add = 1337
+			months_to_war <= 16
+		}
+		modifier = {
+			add = 1337
+			months_to_war = 0
+		}
+		modifier = {
+			add = -1337
+			OR = {
+				distress_level > relaxed
+				threat_in_owned_land >= 1
+			}
+		}
+		modifier = {
+			add = -1337
+			OR = {
+				war = yes
+				num_of_controlled_cities < num_of_cities
+				NOT = {
+					any_owned_province = { 
+						percent > 0.05
+						free_building_slots > 0
+					}
+				}
+			}
+		}
+		modifier = {
+			add = 300
+			monthly_income > 5
+		}
+		modifier = {
+			add = 200
+			treasury > 1000
+		}
+	}
+	
+	ai_will_do_high = {
+		modifier = {
+			add = 500
+			treasury > 5000
+			war = yes
+		}
+	}
+}
+
+expense_navy = {
+	low = {
+		naval_morale_modifier = -0.8
+		navy_maintenance_cost = -0.5
+	
+	}
+	default = {
+	}
+	high = {
+		naval_morale_modifier = 0.1
+		navy_maintenance_cost = 0.5
+	}
+	
+	ai_will_do_low = {
+		modifier = {
+			add = 1
+			months_to_war >= 12
+		}
+	}
+	
+	#TOOD PH: remove when understands the concept of temporary navy strength during wars
+	ai_will_do = {
+		modifier = {
+			add = 1.5
+			OR = {
+				months_to_war < 12
+				war = yes
+			}
+		}
+	}
+	
+	ai_will_do_high = {
+		modifier = {
+			add = 200
+			treasury > 5000
+			war = yes
+		}
+	}
+}
+
+expense_fort = {
+	war_minimum = default
+
+	low = {
+		global_defensive = -0.5
+		fort_maintenance_cost = -0.25
+		garrison_size = -0.5
+	}
+	default = {
+	}
+	high = {
+		global_defensive = 0.10
+		fort_maintenance_cost = 0.25
+		garrison_size = 0.10
+	}
+	
+	ai_will_do_low = {
+		modifier = {
+			add = 50
+			OR = {
+				war = no
+				months_to_war >= 6
+			}
+			num_of_controlled_cities = num_of_cities
+		}
+	}
+	
+	ai_will_do = {
+		modifier = {
+			add = 1.5
+			months_to_war < 6
+		}
+		modifier = {
+			add = 1.5
+			threat_in_owned_land >= 1
+		}
+		modifier = {
+			add = 1.5
+			num_of_controlled_cities < num_of_cities
+		}
+	}
+	
+	ai_will_do_high = {
+		modifier = {
+			add = 100
+			treasury > 5000
+			war = yes
+		}
+	}
+}
+
+expense_wages = {
+	low = {
+		monthly_wage_modifier = -0.25
+		monthly_local_governor_wage = -0.25
+		monthly_corruption = 0.25
+	}
+	default = {
+	}
+	high = {
+		monthly_wage_modifier = 0.5
+		monthly_local_governor_wage = 0.5
+		monthly_corruption = -0.10
+	}
+	
+	ai_will_do_low = {
+		modifier = {
+			add = -1337 #AI will never pick the low option.
+		}
+	}
+	ai_will_do = {
+		modifier = {
+			add = 10
+		}
+	}
+	ai_will_do_high = {
+		modifier = {
+			add = 100
+			treasury > 10000
+			war = no
+		}
+	}
+}
+

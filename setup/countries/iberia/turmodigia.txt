@@ -1,0 +1,8 @@
+﻿color = rgb { 80  10  19 }
+color2 = rgb { 171 99 100 }
+
+gender_equality = no
+
+ship_names = {
+	#
+}

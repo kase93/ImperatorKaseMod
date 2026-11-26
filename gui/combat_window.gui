@@ -1,0 +1,160 @@
+
+
+window = {
+	gfxtype = windowgfx
+	name = "combat_window"
+	movable = no
+	
+	parentanchor = bottom|hcenter
+	size = { 755 400 }
+	position = { 0 4 }
+	widgetanchor = bottom|hcenter
+	
+	container = {
+		resizeparent = yes
+		ignoreinvisible = yes
+		
+		
+		widget = {
+			size = { 755 400 }
+			alwaystransparent = yes
+			
+			widget = {
+				name = "background"
+				using = standard_window_type
+				size = { 100% 100% }
+				alwaystransparent = no
+			}
+			
+			icon = {
+				visible = "[Not(CombatView.CanRetreat)]"
+				tooltip = "[CombatView.GetRetreatTooltip]"
+				
+				texture = "gfx/interface/icons/shared_icons/retreating.dds"
+				size = { 50 50 }
+				position = { 0 0 }
+			}
+			
+			textbox = {
+				position = { 0 8 }
+				size = { 820 32 }
+				#autoresize = yes
+				using = MarbleButtonFontL
+				align = center
+				text = "[CombatView.GetCombat.GetName]"
+				parentanchor = top|hcenter
+				autoresize = yes
+			}
+			
+			
+			square_close_button = {
+				name = "close_button"
+				position = { -2 5 }
+				parentanchor = top|right
+				shortcut = "close_window"
+				onclick = "[CombatView.OnClose]"
+				tooltip = "CLOSE"
+			}
+			
+			icon = {
+				
+				size = { 735 92 }
+				position = { 10 175 }
+				texture = "[CombatView.GetTerrainTexture]"
+			
+			#texture = "gfx/interface/icons/terrain_big/plains.dds"
+			}
+			
+			icon = {
+				name = "battle_board"
+				position = { 10 170 }
+				texture = "gfx/interface/combat/battle_board.dds"
+			}
+			
+			dynamicgridbox = {
+				position = { 10 175 }
+				datacontext = "[CombatView.GetCombat.GetAttacker]"
+				using = combatant_modifiers
+				
+				blockoverride "Not_for_land"
+				{
+				}
+			}
+			
+			container = {
+				position = { 10 44 }
+				datacontext = "[CombatView.GetCombat.GetAttacker]"
+				using = combatant_summary
+				name = "attacker_widget"
+				#	position = { 10 44 }
+				parentanchor = top|left
+				widgetanchor = top|left
+			}
+			
+			dynamicgridbox = {
+				position = { 10 225 }
+				datacontext = "[CombatView.GetCombat.GetDefender]"
+				using = combatant_modifiers
+				
+				blockoverride "Not_for_land"
+				{
+				}
+			}
+			
+			container = {
+				position = { 10 266 }
+				datacontext = "[CombatView.GetCombat.GetDefender]"
+				using = combatant_summary
+				name = "defender_widget"
+				parentanchor = top|left
+				widgetanchor = top|left
+			}
+			
+			textbox = {
+				parentanchor = center
+				using = MarbleButtonFontS
+				position = { -224 -133 }
+				datacontext = "[CombatView.GetCombat.GetAttacker]"
+				text = "[Combatant.GetVisualStrength]"
+			}
+			
+			dynamicgridbox = {
+				name = "attacker_front"
+				position = { 115 197 }
+				size = { 300 20 }
+				
+				flipdirection = yes
+				
+				datamodel = "[CombatView.GetAttackerFrontRow]"
+				
+				item = {
+					using = combatant_unit_counter_new
+				}
+			}
+			
+			textbox = {
+				parentanchor = center
+				using = MarbleButtonFontS
+				position = { -224 89 }
+				datacontext = "[CombatView.GetCombat.GetDefender]"
+				text = "[Combatant.GetVisualStrength]"
+			}
+			
+			dynamicgridbox = {
+				name = "defender_front"
+				position = { 115 228 }
+				size = { 300 20 }
+				
+				flipdirection = yes
+				
+				datamodel = "[CombatView.GetDefenderFrontRow]"
+				
+				item = {
+					using = combatant_unit_counter_new
+				}
+			}
+		
+		}
+	}
+}
+

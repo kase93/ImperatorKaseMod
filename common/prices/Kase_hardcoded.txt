@@ -1,0 +1,8 @@
+﻿buy_invention = {
+	#scaled_gold = 3
+	gold_per_pop = 0.064
+}
+
+recruit_mercenary = {
+	military_experience = 3
+}

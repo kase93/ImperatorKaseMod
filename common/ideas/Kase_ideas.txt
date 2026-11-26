@@ -1,0 +1,8 @@
+﻿idea_tariff_exceptions = {
+	trigger = {
+		civic_tech >= idea_tier_3
+	}
+	global_state_trade_routes = 2
+	group = civic_ideas
+	soundeffect = "event:/SFX/UI/Actions/sfx_ui_action_select_idea_civic"
+}

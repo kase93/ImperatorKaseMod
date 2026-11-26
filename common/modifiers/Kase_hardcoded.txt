@@ -1,0 +1,150 @@
+﻿# All global modifiers are here.  They are applied from certain game-features.
+#
+# Effects are fully scriptable here.
+
+
+#these names can NOT be removed or changes, as the code uses them....
+
+land_province = {
+	max_attrition = 5
+	supply_limit =  6
+	garrison_growth = 0.1			#10% base growth
+}
+
+ruler_martial_mod = {
+	manpower_recovery_speed = 0.02
+	land_morale_recovery = 0.001
+}
+
+ruler_zeal_mod = {
+	stability_monthly_change = 0.01
+	war_exhaustion = -0.02
+}
+
+call_for_peace = {
+	war_exhaustion = 0.005
+}
+
+mercenary_captain = {
+	martial = 0
+	ship_capture_chance = -1
+}
+
+ports_in_province = {
+	local_state_trade_routes = 1
+	local_migration_speed_modifier = 0.15
+}
+
+##########################################################################
+# Country Static Modifiers
+##########################################################################
+
+base_values = {
+	experience_decay = 0.018
+	land_morale_recovery = 0.05		#5%, rest monarch stats
+	naval_morale_recovery = 0.1		#10% morale recovery.
+	monthly_tyranny = -0.05
+	agressive_expansion_monthly_decay = 0.01
+	
+	country_civilization_value = 10
+	loyalty_to_overlord = 40
+	next_ruler_legitimacy = 60
+	num_of_clan_chiefs = 1
+	enslavement_efficiency = 0.05
+	integrate_speed = 0.25
+	global_export_commerce_modifier = 0.05
+	
+	global_manpower = 0.5
+	global_tax_income = 1.5
+	stability_monthly_decay = 0.01
+	
+	civil_war_threshold = 0.28
+	rebellion_threshold = 0.20
+	
+	liburnian_riverine_terrain_combat_bonus = 0.25
+	trireme_riverine_terrain_combat_bonus = 0.25
+	
+	ship_capture_chance = 0.05
+	
+	monthly_military_experience = 0.3
+	global_slaves_desired_pop_ratio = 0.05
+	fabricate_claim_speed = 16
+}
+
+# AE -= NDefines::NCountry::HIGH_AGRESSIVE_THRESHOLD, and only if above it.
+high_aggressive_expansion = {
+	monthly_political_influence_modifier = -0.001
+	happiness_for_same_culture_modifier = -0.005
+	agressive_expansion_impact = -0.08
+}
+
+nation_rank_0 = {
+	global_manpower = 1
+	num_of_clan_chiefs = 1
+	diplomatic_range_modifier = -0.55
+	army_weight_modifier = -0.25
+}
+
+
+nation_rank_1 = {
+	global_commerce_modifier = 0.2	
+	global_defensive = 0.2
+	diplomatic_relations = 1
+	diplomatic_range_modifier = -0.55
+	num_of_clan_chiefs = 1
+	integrate_speed = -1
+}
+
+nation_rank_2 = {
+	diplomatic_relations = 1
+	diplomatic_range_modifier = -0.55
+	num_of_clan_chiefs = 1
+	integrate_speed = -0.25
+}
+
+nation_rank_3 = {
+	diplomatic_relations = 2
+	global_capital_trade_routes = 4
+	diplomatic_range_modifier = -0.25
+	num_of_clan_chiefs = 3
+	integrate_speed = -0.15
+	monthly_political_influence_modifier = 0.25
+	civil_war_threshold = -0.03
+	rebellion_threshold = -0.01
+	army_maintenance_cost = 0.1
+}
+
+nation_rank_4 = {
+	diplomatic_relations = 3
+	global_capital_trade_routes = 8
+	diplomatic_range_modifier = 1.50
+	num_of_clan_chiefs = 5
+	change_governor_policy_cost_modifier = -0.1
+	monthly_general_loyalty = -0.01
+	monthly_admiral_loyalty = -0.01
+	monthly_governor_loyalty = -0.01
+	integrate_speed = 0.25
+	monthly_political_influence_modifier = 0.5
+	civil_war_threshold = -0.05
+	rebellion_threshold = -0.03
+	army_maintenance_cost = 0.50
+	global_state_trade_routes = 1
+}
+
+
+nation_rank_5 = {
+	diplomatic_relations = 6
+	global_capital_trade_routes = 12
+	diplomatic_range_modifier = 2.25
+	num_of_clan_chiefs = 6
+	change_governor_policy_cost_modifier = -0.3
+	monthly_general_loyalty = -0.02
+	monthly_admiral_loyalty = -0.02
+	monthly_governor_loyalty = -0.02
+	integrate_speed = 0.50
+	monthly_political_influence_modifier = 0.75
+	civil_war_threshold = -0.08
+	rebellion_threshold = -0.05
+	army_maintenance_cost = 0.75
+	global_state_trade_routes = 2
+}
