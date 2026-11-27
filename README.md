@@ -23,6 +23,21 @@ dynamic events and country setup.
 `common/combat_tactics/00_land.txt` and `00_naval.txt` are present but empty, clearing the
 vanilla tactic entries.
 
+## Conflicts with the standalone tweaks
+
+This overhaul ships its own `common/units/army_*.txt`, `common/defines`, `common/combat_tactics`
+and `common/governor_policies`, with numbers that differ from the small single-purpose mods. Do
+**not** enable it together with them:
+
+- `ImperatorMoreFoodInvictus` (same `common/units/*` paths, different food/attrition values)
+- `ImperatorPopOutputPlus` (same `common/modifiers/*` and `common/defines` territory)
+- `ImperatorBetterAppeasementStance`, `ImperatorFewerCasualties`, `ImperatorAIArmyTweaks`,
+  `ImperatorMinimumLevyZero`, `ImperatorArmyAi`, `ImperatorAutoEvents`
+
+Per file, the last mod loaded wins, so a mix silently drops whichever half loads first. The bundle
+that used to repackage those tweaks (`ImperatorKaseMods`) is no longer published; pick either this
+overhaul or the individual tweaks.
+
 ## Notes
 
 - `descriptor.mod` has an empty `supported_version`, so the launcher does not filter it by game
